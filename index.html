@@ -11,8 +11,22 @@
         <p id ="msg">Winner</p>
         <!-- <button id = "new-btn">New Game</button> -->
     </div>
+    <div class="scoreboard">
+    <h3>Player O Wins: <span id="scoreO">0</span></h3>
+    <h3>Player X Wins: <span id="scoreX">0</span></h3>
+</div>
     <main>
         <h1>Tic Tac Toe</h1>
+        <div class="player-input">
+
+    <input type="text" id="playerO" placeholder="Enter Player O Name">
+
+    <input type="text" id="playerX" placeholder="Enter Player X Name">
+
+    <button id="start-game-btn">Start Game</button>
+
+</div>
+        <h3 id="true">Player O's Turn</h3>
         <div class="container">
             <div class="game">
                 <button class="box"></button>
@@ -27,6 +41,7 @@
             </div>
         </div>
         <button id="reset-btn">Reset Game</button>
+        <button id="reset-score-btn">Reset Score</button>
         <button id = "new-btn">New Game</button>
     </main>
     <script src="app.js"></script>

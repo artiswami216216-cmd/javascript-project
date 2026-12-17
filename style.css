@@ -1,22 +1,54 @@
-*{
-    margin: 10;
-    padding: 10;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     background-color: bisque;
     text-align: center;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+h1 {
+    color: crimson;
+    font-size: 2.5rem;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+#turn {
+    color: darkred;
+    font-size: 22px;
+    margin: 15px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px;
+    color: darkred;
+    flex-wrap: wrap;
+}
+
+.scoreboard h3 {
+    background-color: #fff5e8;
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
 }
 
 .container {
-    height: 70vh;
+    min-height: 55vh;
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
 }
 
-.game{
+.game {
     height: 60vmin;
     width: 60vmin;
     display: flex;
@@ -24,54 +56,159 @@ body {
     justify-content: center;
     align-items: center;
     gap: 1.5vmin;
-
 }
 
 .box {
     height: 18vmin;
     width: 18vmin;
     border-radius: 1rem;
-    border: none;
-    box-shadow: 0 0 1rem rgba(0,0,0,0.3);
+    border: 2px solid #e6c9b8;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
     font-size: 8vmin;
-    color: red;
-    background-color: whitesmoke;
-
+    font-weight: bold;
+    color: crimson;
+    background-color: #fffaf4;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
-#reset-btn {
-    padding: 1rem;
-    font-size: 1.25rem ;
-    background-color:crimson;
-    color: aliceblue;
-    border-radius: 1rem;
-    border: none;
+.box:not(:disabled):hover {
+    background-color: #ffe4d6;
+    transform: scale(1.04);
 }
 
-#new-btn {
-    padding: 1rem;
-    font-size: 1.25rem ;
-    background-color:crimson;
-    color: aliceblue;
-    border-radius: 1rem;
+.box:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.winner {
+    background-color: #f5a5a5;
+    color: darkred;
+    border: 2px solid crimson;
+    animation: winnerEffect 0.5s infinite alternate;
+}
+
+@keyframes winnerEffect {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+#reset-btn,
+#new-btn,
+#reset-score-btn {
+    padding: 12px 22px;
+    font-size: 17px;
+    background-color: crimson;
+    color: white;
+    border-radius: 12px;
     border: none;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+#reset-score-btn {
+    background-color: darkred;
+}
+
+#reset-btn:hover,
+#new-btn:hover {
+    background-color: #a00020;
+}
+
+#reset-score-btn:hover {
+    background-color: #600000;
 }
 
 #msg {
-    color :red;
-    font-size: 8vmin;
-
+    color: crimson;
+    font-size: 30px;
+    font-weight: bold;
 }
 
 .msg-container {
-    height: 15vmin;
+    min-height: 15vmin;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 .hide {
     display: none;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .game {
+        height: 90vw;
+        width: 90vw;
+    }
+
+    .box {
+        height: 27vw;
+        width: 27vw;
+    }
+
+    .scoreboard {
+        gap: 10px;
+    }
+
+    .scoreboard h3 {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    #reset-btn,
+    #new-btn,
+    #reset-score-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}
+
+.player-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px;
+}
+
+.player-input input {
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid crimson;
+    border-radius: 10px;
+    outline: none;
+    background-color: #fffaf4;
+    width: 200px;
+}
+
+.player-input input:focus {
+    border-color: darkred;
+}
+
+#start-game-btn {
+    padding: 12px 20px;
+    background-color: crimson;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#start-game-btn:hover {
+    background-color: darkred;
 }
